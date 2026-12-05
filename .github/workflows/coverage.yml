@@ -2,7 +2,7 @@ name: coverage
 
 on:
   push:
-    branches: [main]
+    branches: ['**']
   pull_request:
 
 permissions: {}
@@ -16,4 +16,4 @@ jobs:
   forge:
     permissions:
       contents: read
-    uses: SatoshiAndKin/pooltogether-v5-twab-controller/.github/workflows/coverage-reviewed-linux.yml@56d332369d24925e41c70c2db0d6d479b70282b9
+    uses: ./.github/workflows/coverage-reviewed-linux.yml
