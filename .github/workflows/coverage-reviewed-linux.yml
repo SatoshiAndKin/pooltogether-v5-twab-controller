@@ -10,8 +10,8 @@ jobs:
     name: Foundry project
     if: github.repository == 'SatoshiAndKin/pooltogether-v5-twab-controller'
     runs-on:
-      group: ski-ci-public-linux
-      labels: ski-kvm-public-pr
+      group: ski-ci-public-tests
+      labels: ski-kvm-public-tests
     permissions:
       contents: read
     env:
@@ -22,6 +22,8 @@ jobs:
           ref: ${{ github.sha }}
           submodules: recursive
           persist-credentials: false
+      - name: Verify the exact event revision
+        run: test "$(git -c safe.directory="$GITHUB_WORKSPACE" rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Install qualified Foundry
         uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # existing v1
         with:
